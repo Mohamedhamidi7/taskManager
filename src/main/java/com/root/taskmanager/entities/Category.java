@@ -2,6 +2,7 @@ package com.root.taskmanager.entities;
 
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
+import lombok.Getter;
 import lombok.NoArgsConstructor;
 
 import java.util.List;
@@ -17,6 +18,7 @@ import java.util.Set;
 )
 @AllArgsConstructor
 @NoArgsConstructor
+@Getter
 public class Category {
     @Id
     @GeneratedValue(strategy = GenerationType.AUTO)
@@ -24,6 +26,7 @@ public class Category {
     @Column(nullable = false)
     private String name;
     private String description;
+    @Column(nullable = false)
     private String color;
 
     @ManyToOne
