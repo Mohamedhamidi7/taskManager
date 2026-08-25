@@ -51,7 +51,7 @@ public class TaskController {
 
         if (taskService.updateTask(id, request, (User) authentication.getPrincipal()))
             return ResponseEntity.ok("Task is updated successfully");
-        return ResponseEntity.badRequest().body("Refuse to Update: check your fields");
+        return ResponseEntity.badRequest().body("Update refused: check your fields");
     }
     @DeleteMapping("/{id}")
     public ResponseEntity<String> deleteTask(
