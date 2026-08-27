@@ -1,8 +1,10 @@
 package com.root.taskmanager.services;
 
 import com.root.taskmanager.dtos.CategoryResponse;
+import com.root.taskmanager.dtos.CreateCategoryRequest;
 import com.root.taskmanager.dtos.UpdateCategoryRequest;
 import com.root.taskmanager.entities.Category;
+import com.root.taskmanager.entities.Task;
 import com.root.taskmanager.entities.User;
 import com.root.taskmanager.repositories.CategoryRepository;
 import jakarta.validation.Valid;
@@ -21,6 +23,7 @@ public class CategoryService {
         return categoryRepository.findAllByUser(user).stream()
                 .map(
                 category -> CategoryResponse.builder()
+                        .id(category.getId())
                         .name(category.getName())
                         .description(category.getDescription())
                         .color(category.getColor())
@@ -39,5 +42,28 @@ public class CategoryService {
             return true;
         }
         return false;
+    }
+
+    public boolean createCategory(CreateCategoryRequest request, User user) {
+        Category category = Category.builder()
+                .name(request.name())
+                .description(request.description())
+                .color(request.color())
+                .build();
+        categoryRepository.save(category);
+        return true;
+    }
+
+    public boolean deleteCategory(int id, User user) {
+
+        Optional<Category> optionalCategory =
+                categoryRepository.findByIdAndUser(id, user);
+
+        if (optionalCategory.isEmpty())
+            return false;
+
+        categoryRepository.delete(optionalCategory.get());
+
+        return true;
     }
 }
